@@ -7,9 +7,9 @@ class Solution {
 
        for(int i=0;i<k;i++){
         sum += nums[i];
-        avg = (double)sum/k;
-        max = avg;
+        
        }
+       max = (double) sum / k;
        for(int j=k;j<n;j++){
         sum += (nums[j]-nums[j-k]);
         avg = (double)sum/k;
