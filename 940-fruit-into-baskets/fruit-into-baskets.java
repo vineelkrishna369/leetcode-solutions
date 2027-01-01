@@ -1,29 +1,39 @@
+
 class Solution {
-    public int totalFruit(int[] fruits) {
+    public int totalFruit(int[] nums) {
 
-    HashMap<Integer, Integer> map = new HashMap<>();
+        HashMap<Integer, Integer> map = new HashMap<>();
 
-    int left = 0;
-    int max = 0;
+        int left = 0;
+        int max = 0;
+        int n = nums.length;
 
-    for (int right = 0; right < fruits.length; right++) {
+        for (int r = 0; r < n; r++) {
 
-        map.put(fruits[right], map.getOrDefault(fruits[right], 0) + 1);
+            // Increase frequency
+            map.put(nums[r], map.getOrDefault(nums[r], 0) + 1);
 
-        while (map.size() > 2) {
+            // Shrink window if distinct fruits > 2
+            while (map.size() > 2) {
 
-            map.put(fruits[left], map.get(fruits[left]) - 1);
+                int fruit = nums[left];
 
-            if (map.get(fruits[left]) == 0) {
-                map.remove(fruits[left]);
+                // Decrease frequency
+                map.put(fruit, map.get(fruit) - 1);
+
+                // Remove key if frequency becomes 0
+                if (map.get(fruit) == 0) {
+                    map.remove(fruit);
+                }
+
+                left++;
             }
 
-            left++;
+            // Update maximum window length
+            max = Math.max(max, r - left + 1);
         }
 
-        max = Math.max(max, right - left + 1);
+        return max;
     }
-
-    return max;
 }
-}
+   
