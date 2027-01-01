@@ -1,6 +1,6 @@
 class Solution {
     public int lengthOfLongestSubstring(String s) {
-//         int l = s.length();
+        int l = s.length();
 //         int maxlen=0;
 //         int left=0;
 
@@ -14,30 +14,19 @@ class Solution {
         //     maxlen = Math.max(maxlen,right-left+1);
         // }
         // return maxlen;
-        int n = s.length();
-        int left=0;
-        int right=0;
-        int count=0;
-
-        int max_c = 0;
-        while(right<n){
-            if(!set.contains(s.charAt(right))){
-                set.add(s.charAt(right));
-                right++;
-                count = right-left;
-                
-
-            }
-            else{
-                
+        int left =0;
+        int max = 0;
+        for(int r=0;r<l;r++){
+            while(set.contains(s.charAt(r))){
                 set.remove(s.charAt(left));
                 left++;
             }
-            max_c = Math.max(max_c,count);
+            set.add(s.charAt(r));
+            int cnt = r-left+1;
+            max = Math.max(max,cnt);
 
         }
-        return max_c;
-
+        return max;
         
 
     }
