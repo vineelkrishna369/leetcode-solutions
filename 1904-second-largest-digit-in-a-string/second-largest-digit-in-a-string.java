@@ -12,9 +12,9 @@ class Solution {
         for(int i=0;i<list.size();i++){
             max = Math.max(list.get(i),max);
         }
-        if(list.size()<=1){
-            return -1;
-        }
+        // if(list.size()<=1){
+        //     return -1;
+        // }
         int c = -1;
         for(int i=0;i<list.size();i++){
              
